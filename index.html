@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Bank — Demo</title>
+  <style>
+    :root{--accent:#0b74de;--dark:#0f1724;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;line-height:1.45;margin:0;color:var(--dark)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#23a6f0);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{padding:10px 14px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+    .btn-outline{background:transparent;border:1px solid #e6e9ee}
+    .btn-primary{background:var(--accent);color:white}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;padding:40px 0}
+    .hero-inner{display:flex;flex-direction:column;gap:18px}
+    h1{font-size:32px;margin:0}
+    p.lead{color:var(--muted);margin:0;max-width:56ch}
+    .hero-cta{display:flex;gap:12px}
+
+    /* features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:36px 0}
+    .card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+    .card h3{margin:0 0 8px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+
+    footer{margin-top:40px;background:#0f1724;color:#fff;padding:28px;border-radius:12px}
+    .footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .footer-grid h6{margin-top:0}
+    .small{font-size:13px;color:#b6c1d6}
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.55);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{background:white;border-radius:10px;max-width:420px;width:100%;padding:20px}
+    .modal h2{margin:0 0 10px}
+    .field{display:flex;flex-direction:column;margin-bottom:12px}
+    input{padding:10px;border-radius:8px;border:1px solid #e6e9ee}
+
+    /* responsive */
+    @media (max-width:900px){
+      .features{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      header{padding:12px}
+      h1{font-size:22px}
+      .features{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+    }
+
+    /* subtle background */
+    body::before{content:"";position:fixed;right:-120px;top:-120px;width:420px;height:420px;background:linear-gradient(135deg,#e6f2ff,transparent);border-radius:50%;opacity:0.6;pointer-events:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">MB</div>
+        <div>
+          <div style="font-weight:700">My Bank</div>
+          <div style="font-size:12px;color:var(--muted)">Secure. Simple. Online.</div>
+        </div>
+      </div>
+      <nav>
+        <a class="small" href="#features">Features</a>
+        <a class="small" href="#gallery">Gallery</a>
+        <button class="btn btn-outline" id="open-register">Register</button>
+        <button class="btn btn-primary" id="open-login">Login</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Online Bank, simplified for everyone</h1>
+        <p class="lead">Open an account, send and receive money, manage cards and bills, all from one secure dashboard. Designed for speed and clarity.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="cta-start">Get Started</button>
+          <a class="btn btn-outline" href="#features">Learn more</a>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;align-items:center">
+        <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="bank" style="max-width:420px;width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,36,0.08)">
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="card">
+        <h3>Instant transfer</h3>
+        <div class="muted">Move money between accounts and contacts instantly, with low fees.</div>
+      </div>
+      <div class="card">
+        <h3>Multiple payment choices</h3>
+        <div class="muted">Cards, UPI, netbanking, and more. One platform for all payments.</div>
+      </div>
+      <div class="card">
+        <h3>Secure dashboard</h3>
+        <div class="muted">Two-factor authentication, device management and activity logs.</div>
+      </div>
+    </section>
+
+    <section id="gallery" style="margin-top:6px">
+      <h2 style="margin:0 0 12px">Gallery</h2>
+      <div class="gallery">
+        <img src="https://media.istockphoto.com/photos/bank-building-picture-id640267784?k=6&m=640267784&s=612x612&w=0&h=9MYb9aeNXw7F9h0cSufxCntcT3E9boBGCSZYOIpemjk=" alt="">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <h6>My Bank</h6>
+          <p class="small">Online banking made simple. Built as a demo app for learning and prototyping.</p>
+        </div>
+        <div>
+          <h6>Services</h6>
+          <ul class="small" style="list-style:none;padding:0;margin:0">
+            <li>Accounts</li>
+            <li>Payments</li>
+            <li>Cards</li>
+            <li>Support</li>
+          </ul>
+        </div>
+        <div>
+          <h6>Useful links</h6>
+          <ul class="small" style="list-style:none;padding:0;margin:0">
+            <li>Pricing</li>
+            <li>Settings</li>
+            <li>Orders</li>
+            <li>Help</li>
+          </ul>
+        </div>
+        <div>
+          <h6>Contact</h6>
+          <div class="small">New Delhi, India</div>
+          <div class="small">info@example.com</div>
+          <div class="small">+91 98765 43210</div>
+        </div>
+      </div>
+      <div style="margin-top:18px;text-align:center;font-size:13px;opacity:0.85">© 2025 MyBank.com</div>
+    </footer>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button id="close-modal" style="float:right;border:0;background:transparent;font-weight:700">✕</button>
+      <h2 id="modal-title">Register</h2>
+      <div id="modal-body">
+        <div class="field"><label>Name</label><input id="name" placeholder="Your full name"></div>
+        <div class="field"><label>Email</label><input id="email" placeholder="name@example.com"></div>
+        <div class="field"><label>Password</label><input id="password" type="password" placeholder="Choose a password"></div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+          <button class="btn btn-outline" id="modal-cancel">Cancel</button>
+          <button class="btn btn-primary" id="modal-submit">Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const backdrop = document.getElementById('modal-backdrop');
+    const modalTitle = document.getElementById('modal-title');
+    document.getElementById('open-register').addEventListener('click', ()=>{
+      modalTitle.textContent = 'Register';backdrop.style.display='flex';
+    });
+    document.getElementById('open-login').addEventListener('click', ()=>{
+      modalTitle.textContent = 'Login';backdrop.style.display='flex';
+      document.getElementById('email').focus();
+    });
+    document.getElementById('close-modal').addEventListener('click', ()=>backdrop.style.display='none');
+    document.getElementById('modal-cancel').addEventListener('click', ()=>backdrop.style.display='none');
+    document.getElementById('modal-submit').addEventListener('click', ()=>{
+      alert('This demo does not submit data. Replace with your API call.');
+      backdrop.style.display='none';
+    });
+    document.getElementById('cta-start').addEventListener('click', ()=>{document.getElementById('open-register').click()});
+  </script>
+</body>
+</html>
